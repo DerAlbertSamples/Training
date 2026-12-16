@@ -5,7 +5,7 @@ namespace Training.Web.Models
 {
     public class EditFirmaIndexModel
     {
-        public int Id { get; private set; }
+        public int Id { get; internal set; }
 
         [StringLength(64)]
         [Required]

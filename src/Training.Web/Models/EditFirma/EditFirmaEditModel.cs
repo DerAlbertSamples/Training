@@ -12,7 +12,7 @@ namespace Training.Web.Models
             Contact = new Contact();
         }
 
-        public int Id { get; private set; }
+        public int Id { get; internal set; }
 
         [StringLength(64)]
         [Required]

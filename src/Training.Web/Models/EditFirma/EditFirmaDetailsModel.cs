@@ -36,7 +36,7 @@ namespace Training.Web.Models
             Abteilungen = new List<AbteilungModel>();
         }
 
-        public int Id { get; private set; }
+        public int Id { get; internal set; }
 
         [StringLength(64)]
         [Required]

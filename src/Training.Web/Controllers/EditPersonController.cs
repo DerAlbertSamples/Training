@@ -3,6 +3,7 @@ using System.Linq;
 using System.Web.Mvc;
 using Training.Web.Data;
 using Training.Web.Entities;
+using Training.Web.Infrastructure.Mappings;
 using Training.Web.Models;
 using Training.Web.Extensions;
 
@@ -42,7 +43,7 @@ namespace Training.Web.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            var person = model.MapTo<Person>();
+            var person = PersonMapper.ToPerson(model);
             DbContext.Personen.Add(person);
             DbContext.SaveChanges();
 
@@ -58,10 +59,10 @@ namespace Training.Web.Controllers
         [Authorize]
         public ActionResult Edit(int id)
         {
-            var person = FindPerson(id).MapTo<EditPersonEditModel>();
+            var person = FindPerson(id);
             if (person == null)
                 return new HttpNotFoundResult();
-            return View(person);
+            return View(PersonMapper.ToEditModel(person));
         }
 
         [HttpPost]
@@ -75,7 +76,7 @@ namespace Training.Web.Controllers
             if (person == null)
                 return new HttpNotFoundResult();
 
-            model.MapTo(person);
+            PersonMapper.Apply(model, person);
 
             DbContext.SaveChanges();
 
@@ -84,19 +85,19 @@ namespace Training.Web.Controllers
 
         public ActionResult Details(int id)
         {
-            var person = FindPerson(id).MapTo<EditPersonDetailsModel>();
+            var person = FindPerson(id);
             if (person == null)
                 return new HttpNotFoundResult();
-            return View(person);
+            return View(PersonMapper.ToDetailsModel(person));
         }
 
         [Authorize]
         public ActionResult Delete(int id)
         {
-            var person = FindPerson(id).MapTo<EditPersonDeleteModel>();
+            var person = FindPerson(id);
             if (person == null)
                 return new HttpNotFoundResult();
-            return View(person);
+            return View(PersonMapper.ToDeleteModel(person));
         }
 
         [HttpPost]

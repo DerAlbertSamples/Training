@@ -3,7 +3,7 @@ using System.Data.Entity;
 using System.Web.Mvc;
 using System.Linq;
 using Training.Web.Entities;
-using Training.Web.Extensions;
+using Training.Web.Infrastructure.Mappings;
 using Training.Web.Models;
 
 namespace Training.Web.Controllers
@@ -12,7 +12,7 @@ namespace Training.Web.Controllers
     {
         public ActionResult Index()
         {
-            return View(DbContext.Firmen.Project().ToArray<EditFirmaIndexModel>());
+            return View(DbContext.Firmen.ToArray().Select(f => FirmaMapper.ToIndexModel(f)).ToArray());
         }
 
         [Authorize]
@@ -28,7 +28,7 @@ namespace Training.Web.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            var firma = model.MapTo<Firma>();
+            var firma = FirmaMapper.ToFirma(model);
             DbContext.Firmen.Add(firma);
             DbContext.SaveChanges();
             return RedirectToAction("Details", new {firma.Id});
@@ -41,9 +41,10 @@ namespace Training.Web.Controllers
 
         EditFirmaDetailsModel FindFirmaComplete(int id)
         {
-            return
-                DbContext.Firmen.Project().To<EditFirmaDetailsModel>()
+            var firma =
+                DbContext.Firmen.Include(f => f.Abteilungen.Select(a => a.Personen))
                          .SingleOrDefault(f => f.Id == id);
+            return firma == null ? null : FirmaMapper.ToDetailsModel(firma);
         }
 
         [Authorize]
@@ -53,7 +54,7 @@ namespace Training.Web.Controllers
             if (firma == null)
                 return new HttpNotFoundResult();
 
-            return View(firma.MapTo<EditFirmaEditModel>());
+            return View(FirmaMapper.ToEditModel(firma));
         }
 
         [HttpPost]
@@ -66,7 +67,7 @@ namespace Training.Web.Controllers
             var firma = FindFirma(id);
             if (firma == null)
                 return new HttpNotFoundResult();
-            model.MapTo(firma);
+            FirmaMapper.Apply(model, firma);
 
             DbContext.SaveChanges();
             return RedirectToAction("Details", new {id});
@@ -79,7 +80,7 @@ namespace Training.Web.Controllers
             if (firma == null)
                 return new HttpNotFoundResult();
 
-            return View(firma.MapTo<EditFirmaDetailsModel>());
+            return View(firma);
         }
 
         [Authorize]
@@ -89,7 +90,7 @@ namespace Training.Web.Controllers
             if (firma == null)
                 return new HttpNotFoundResult();
 
-            return View(firma.MapTo<EditFirmaDeleteModel>());
+            return View(FirmaMapper.ToDeleteModel(firma));
         }
 
         [HttpPost]
