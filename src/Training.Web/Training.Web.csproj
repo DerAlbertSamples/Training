@@ -41,9 +41,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="AutoMapper">
-      <HintPath>..\packages\AutoMapper.2.2.1-ci9001\lib\net40\AutoMapper.dll</HintPath>
-    </Reference>
     <Reference Include="DotNetOpenAuth.AspNet, Version=4.2.0.0, Culture=neutral, PublicKeyToken=2780ccd10d57b246, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\DotNetOpenAuth.AspNet.4.2.1.13026\lib\net40-full\DotNetOpenAuth.AspNet.dll</HintPath>
@@ -159,7 +156,6 @@
     <Compile Include="ActionFilters\DontValidateAntiforgeryTokenAttribute.cs" />
     <Compile Include="ActionFilters\ValidateAntiForgeryTokenFilter.cs" />
     <Compile Include="App_Start\AuthConfig.cs" />
-    <Compile Include="App_Start\AutoMapperConfig.cs" />
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\DatabaseConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
@@ -181,15 +177,14 @@
     <Compile Include="Entities\Firma.cs" />
     <Compile Include="Entities\Person.cs" />
     <Compile Include="Entities\Position.cs" />
-    <Compile Include="Extensions\MappingHelper.cs" />
     <Compile Include="Extensions\TableSortExtensions.cs" />
     <Compile Include="Filters\InitializeSimpleMembershipAttribute.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Infrastructure\Mappings\ComponentMappingProfile.cs" />
-    <Compile Include="Infrastructure\Mappings\FirmaMappingProfile.cs" />
-    <Compile Include="Infrastructure\Mappings\PersonMappingProfile.cs" />
+    <Compile Include="Infrastructure\Mappings\ComponentMapper.cs" />
+    <Compile Include="Infrastructure\Mappings\FirmaMapper.cs" />
+    <Compile Include="Infrastructure\Mappings\PersonMapper.cs" />
     <Compile Include="Infrastructure\ValidatorProviders\AdresseModelValidator.cs" />
     <Compile Include="Infrastructure\ValidatorProviders\TrainingModelValidatorProvider.cs" />
     <Compile Include="Models\AccountModels.cs" />
@@ -272,9 +267,9 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <None Include="Scripts\jquery.validate-vsdoc.js" />
-    <None Include="Scripts\jquery-1.12.4-vsdoc.js" />
-    <Content Include="Scripts\jquery-1.12.4.js" />
-    <Content Include="Scripts\jquery-1.12.4.min.js" />
+    <None Include="Scripts\jquery-3.7.1-vsdoc.js" />
+    <Content Include="Scripts\jquery-3.7.1.js" />
+    <Content Include="Scripts\jquery-3.7.1.min.js" />
     <Content Include="Scripts\jquery-ui-1.13.2.js" />
     <Content Include="Scripts\jquery-ui-1.13.2.min.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
