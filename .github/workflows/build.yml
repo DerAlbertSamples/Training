@@ -20,6 +20,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: microsoft/setup-msbuild@v2
       - uses: nuget/setup-nuget@v2
+      - name: Install .NET 4.0 reference assemblies
+        shell: pwsh
+        run: |
+          nuget install Microsoft.NETFramework.ReferenceAssemblies.net40 -Version 1.0.3 -OutputDirectory "$env:RUNNER_TEMP\refasm"
+          $mscorlib = Get-ChildItem "$env:RUNNER_TEMP\refasm" -Recurse -Filter mscorlib.dll | Where-Object { $_.FullName -match 'v4\.0|net40' } | Select-Object -First 1
+          $dest = "${env:ProgramFiles(x86)}\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.0"
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          Copy-Item -Path (Join-Path $mscorlib.Directory.FullName '*') -Destination $dest -Recurse -Force
       - name: Restore
         run: nuget restore src/Training.sln
       - name: Build
